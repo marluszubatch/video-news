@@ -171,3 +171,9 @@ liga sozinha depois do primeiro `publicar` (Cron Trigger, no
 - O player usa `youtube-nocookie.com`. Nenhum botão ou link leva ao YouTube.
 - A senha fica guardada só como hash (PBKDF2). A chave do YouTube fica só no
   servidor.
+
+## Licença
+
+Código sob a licença MIT (arquivo `LICENSE`): pode usar, copiar, adaptar e
+redistribuir, mantendo o aviso de copyright. As fontes em `app/fonts/` têm
+licença própria (SIL Open Font License), descrita em `app/fonts/LICENCAS.txt`.
