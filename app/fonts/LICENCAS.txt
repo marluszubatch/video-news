@@ -1,0 +1,9 @@
+Fontes usadas no Video News, guardadas no projeto (sem buscar no Google a
+cada acesso, o que também evita rastreamento e falha no app da TV). Todas
+sob a SIL Open Font License 1.1 (https://openfontlicense.org), que permite
+usar e redistribuir junto com o app. Baixadas do Google Fonts (subconjunto
+"latin", que cobre o português, versões variáveis) em 2026-12-14.
+
+- oswald.woff2        Oswald, Copyright The Oswald Project Authors
+- merriweather.woff2  Merriweather, Copyright The Merriweather Project Authors
+- inter.woff2         Inter, Copyright The Inter Project Authors

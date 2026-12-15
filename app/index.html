@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="tv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Video News</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="tv">
+
+<header class="masthead">
+  <div class="masthead-meta">
+    <span id="hoje" class="meta-data"></span>
+    <span id="relogio" class="meta-relogio"></span>
+  </div>
+  <div class="masthead-linha">
+    <h1 class="marca">Video <span class="marca-tag">News</span></h1>
+    <form id="busca-form" class="busca" role="search" autocomplete="off" hidden>
+      <svg class="busca-lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <input id="busca" type="search" maxlength="60" placeholder="Procurar notícia" aria-label="Procurar notícia" data-foco>
+      <button id="busca-limpar" type="button" class="botao-limpar" data-foco hidden>Limpar</button>
+    </form>
+  </div>
+  <div class="faixa-led" aria-hidden="true"></div>
+</header>
+
+<!-- TV que ainda não foi conectada a uma conta -->
+<section id="pareamento" class="pareamento" hidden>
+  <div class="pareamento-cartao">
+    <h2 class="pareamento-titulo">Conectar esta TV</h2>
+    <p>No celular ou no computador, abra</p>
+    <p class="pareamento-endereco" id="pareamento-endereco"></p>
+    <p>entre na <strong>Curadoria</strong> e, em <strong>TVs conectadas</strong>, digite o código:</p>
+    <div id="pareamento-codigo" class="pareamento-codigo" aria-live="polite">…</div>
+    <p id="pareamento-msg" class="pareamento-msg" role="status">O código muda a cada 10 minutos.</p>
+    <a href="curadoria.html" class="link-curadoria" data-foco>Faço a curadoria: entrar aqui</a>
+  </div>
+</section>
+
+<main id="principal">
+  <nav id="filtros" class="filtros" aria-label="Escolha o que assistir"></nav>
+  <div id="canal-topo" class="canal-topo" hidden>
+    <button id="voltar-canais" type="button" class="botao-voltar" data-foco>◀ Canais</button>
+    <span id="canal-topo-logo"></span>
+    <h2 id="canal-topo-nome" class="canal-topo-nome"></h2>
+  </div>
+  <p id="resumo" class="resumo" role="status"></p>
+  <section id="grade" class="grade" aria-label="Notícias"></section>
+  <section id="vazio" class="vazio" hidden>
+    <div class="vazio-cartao">
+      <p id="vazio-titulo" class="vazio-titulo">Ainda não há notícias aqui.</p>
+      <p id="vazio-texto">Peça para quem cuida da sua lista escolher alguns canais na Curadoria.</p>
+    </div>
+  </section>
+  <footer class="rodape">
+    <a href="curadoria.html" class="link-curadoria link-discreto" data-foco>Curadoria</a>
+  </footer>
+</main>
+
+<script src="js/youtube.js"></script>
+<script src="js/noticias.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/nuvem.js"></script>
+<script src="js/navegacao.js"></script>
+<script src="js/player.js"></script>
+<script src="js/inicio.js"></script>
+</body>
+</html>

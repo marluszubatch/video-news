@@ -1,0 +1,9 @@
+# Copie para .dev.vars (que o git ignora) para rodar na máquina local.
+# Na Cloudflare, os mesmos valores vão com "npx wrangler@4 secret put NOME".
+
+# Chave da YouTube Data API v3 usada pelo servidor (restrição: só a API, sem
+# restrição de sites, porque o pedido sai do servidor e não do navegador).
+YOUTUBE_API_KEY=
+
+# Código de convite para criar conta. Sem ele, o cadastro fica fechado.
+CODIGO_CADASTRO=

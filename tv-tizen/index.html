@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video News</title>
+<!--
+  Casca do app da TV: confere a internet e abre o site publicado. Assim a
+  página do YouTube recebe o endereço do site (sem erro 153) e uma versão
+  nova do site chega à TV sem reinstalar o app.
+-->
+<style>
+  html, body { margin: 0; height: 100%; color: #FFFFFF;
+    background: #061A40; background: linear-gradient(135deg, #061A40 0%, #004E98 55%, #0072CE 100%);
+    font-family: 'SamsungOne', Arial, sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; text-align: center; }
+  .cartao { max-width: 70%; }
+  h1 { margin: 0 0 24px; font-size: 72px; letter-spacing: 2px; text-transform: uppercase; }
+  h1 span { padding: 0 12px; color: #1A47B8; background: #FFFFFF; border-radius: 4px; }
+  p { margin: 0; font-size: 32px; }
+</style>
+</head>
+<body>
+<div class="cartao">
+  <h1>Video <span>News</span></h1>
+  <p id="msg">Carregando…</p>
+</div>
+<script>
+(function () {
+  'use strict';
+  /* PREENCHER: o endereço do seu Worker, com / no fim. */
+  var SITE = 'https://SEU-ENDERECO.workers.dev/';
+
+  try {
+    ['MediaPlayPause', 'MediaPlay', 'MediaPause', 'MediaStop', 'MediaFastForward', 'MediaRewind'].forEach(function (t) {
+      try { window.tizen.tvinputdevice.registerKey(t); } catch (e) { /* tecla que este modelo não tem */ }
+    });
+  } catch (e) { /* fora da TV (teste no computador) */ }
+
+  /* Voltar nesta tela fecha o app. */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.keyCode === 10009 || ev.keyCode === 27) {
+      try { window.tizen.application.getCurrentApplication().exit(); } catch (e) { /* fora da TV */ }
+    }
+  });
+
+  var tentativas = 0;
+  function abrir() {
+    tentativas++;
+    fetch(SITE + 'api/sessao', { mode: 'no-cors', cache: 'no-store' }).then(function () {
+      window.location.replace(SITE);
+    }, function () {
+      document.getElementById('msg').textContent = 'Sem internet. Confira o Wi-Fi da TV. Tentando de novo…';
+      setTimeout(abrir, Math.min(30000, 3000 * tentativas));
+    });
+  }
+  abrir();
+})();
+</script>
+</body>
+</html>

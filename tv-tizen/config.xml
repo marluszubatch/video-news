@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Video News para TV Samsung (Tizen). O pacote é uma casca: index.html abre
+  o site publicado na Cloudflare. Atualizar o site atualiza o app, sem
+  reinstalar. Ver README, seção "App da TV Samsung".
+
+  PREENCHER antes de empacotar: troque SEU-ENDERECO.workers.dev (três
+  lugares: id abaixo, allow-navigation e index.html) pelo endereço do seu
+  Worker. Suba o "version" a cada reinstalação: instalado como atualização,
+  o app mantém o pareamento.
+-->
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="https://SEU-ENDERECO.workers.dev/tv" version="1.0.0" viewmodes="maximized">
+  <tizen:application id="VdNews0001.VideoNews" package="VdNews0001" required_version="3.0"/>
+  <content src="index.html"/>
+  <feature name="http://tizen.org/feature/screen.size.all"/>
+  <icon src="icon.png"/>
+  <name>Video News</name>
+  <tizen:profile name="tv-samsung"/>
+
+  <!-- O site do Video News abre dentro do app (e não no navegador da TV).
+       Os domínios do YouTube/Google também precisam estar aqui: o player é
+       um iframe de youtube-nocookie.com, e no Tizen um iframe de domínio fora
+       desta lista abre no navegador da TV (erro 153). Quem assiste não
+       navega para eles: o iframe não recebe clique nem foco. -->
+  <tizen:allow-navigation>SEU-ENDERECO.workers.dev youtube-nocookie.com *.youtube-nocookie.com youtube.com *.youtube.com *.ytimg.com *.googlevideo.com *.google.com *.gstatic.com *.googleapis.com *.doubleclick.net *.googlesyndication.com</tizen:allow-navigation>
+  <!-- O player do YouTube e as miniaturas vêm de vários domínios do Google. -->
+  <access origin="*" subdomains="true"/>
+
+  <!-- Sem esta linha o Tizen aplica uma política padrão que bloqueia o
+       script escrito dentro do index.html, e o app fica na tela preta. -->
+  <tizen:content-security-policy>default-src * data: blob: 'unsafe-inline' 'unsafe-eval'</tizen:content-security-policy>
+
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+
+  <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable"
+                 encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>

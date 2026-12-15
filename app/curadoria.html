@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video News · Curadoria</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="curadoria">
+
+<header class="masthead masthead-curadoria">
+  <div class="masthead-linha">
+    <h1 class="marca">Video <span class="marca-tag">News</span></h1>
+    <span class="marca-secao">Curadoria</span>
+    <nav id="painel-acoes" class="painel-acoes" hidden>
+      <a href="index.html" class="botao botao-cta">Ver como na TV</a>
+      <button id="sair" type="button" class="botao botao-contorno-claro">Sair</button>
+    </nav>
+  </div>
+  <div class="faixa-led" aria-hidden="true"></div>
+</header>
+
+<section id="bloqueio" class="bloqueio" hidden>
+  <form id="form-entrar" class="cartao-ed form-estreito" hidden>
+    <h2>Entrar</h2>
+    <label>E-mail
+      <input id="entrar-email" type="email" autocomplete="username" maxlength="200" required>
+    </label>
+    <label>Senha
+      <input id="entrar-senha" type="password" autocomplete="current-password" maxlength="200" required>
+    </label>
+    <button type="submit" class="botao botao-cta">Entrar</button>
+    <p id="entrar-msg" class="msg" role="status"></p>
+    <p class="nota">Primeira vez? <button id="ir-criar-conta" type="button" class="botao-link">Criar conta</button></p>
+    <a href="index.html" class="link-discreto">Voltar para as notícias</a>
+  </form>
+
+  <form id="form-conta" class="cartao-ed form-estreito" hidden>
+    <h2>Criar conta</h2>
+    <label>E-mail
+      <input id="conta-email" type="email" autocomplete="username" maxlength="200" required>
+    </label>
+    <label>Senha (pelo menos 8 caracteres)
+      <input id="conta-senha" type="password" autocomplete="new-password" minlength="8" maxlength="200" required>
+    </label>
+    <label>Repita a senha
+      <input id="conta-senha2" type="password" autocomplete="new-password" maxlength="200" required>
+    </label>
+    <label>Código de convite
+      <input id="conta-codigo" type="text" autocomplete="off" spellcheck="false" maxlength="100" required>
+    </label>
+    <button type="submit" class="botao botao-cta">Criar conta</button>
+    <p id="conta-msg" class="msg" role="status"></p>
+    <p class="nota">Já tem conta? <button id="ir-entrar" type="button" class="botao-link">Entrar</button></p>
+  </form>
+
+  <div id="sem-rede" class="cartao-ed form-estreito" hidden>
+    <h2>Sem conexão</h2>
+    <p class="explica">A curadoria precisa de internet para salvar as regras. Confira a rede e tente de novo.</p>
+    <button id="tentar-de-novo" type="button" class="botao botao-cta">Tentar de novo</button>
+    <a href="index.html" class="link-discreto">Voltar para as notícias</a>
+  </div>
+
+  <div id="sem-servidor" class="cartao-ed form-estreito" hidden>
+    <h2>Servidor não encontrado</h2>
+    <p class="explica">O Video News precisa do servidor (Worker da Cloudflare). Para testar no computador,
+      rode <code>npm run local</code> na pasta do projeto e abra o endereço que ele mostrar.</p>
+  </div>
+</section>
+
+<div id="painel" class="painel" hidden>
+  <p id="conta-info" class="conta-info"></p>
+  <p id="sincronia" class="msg sincronia" role="status" hidden></p>
+
+  <nav class="sumario" aria-label="Seções">
+    <a href="#secao-canais">Canais</a>
+    <a href="#secao-bloqueio">Palavras bloqueadas</a>
+    <a href="#secao-temas">Temas</a>
+    <a href="#secao-ajustes">Ajustes</a>
+    <a href="#secao-avulso">Vídeo avulso</a>
+    <a href="#secao-tv">O que está na TV</a>
+    <a href="#secao-tvs">TVs conectadas</a>
+    <a href="#secao-backup">Backup e senha</a>
+  </nav>
+
+  <section id="secao-canais" class="cartao-ed">
+    <p class="chapeu-secao">Curadoria</p>
+    <h2>Canais aprovados</h2>
+    <p class="explica">Os vídeos novos destes canais entram sozinhos na TV (o servidor confere a cada
+      30 minutos). Shorts nunca entram. Lives entram enquanto estão no ar e depois, gravadas.</p>
+    <form id="form-canal" class="form-linha" autocomplete="off">
+      <label>Link do canal no YouTube
+        <input id="canal-link" type="text" placeholder="https://www.youtube.com/@nomedocanal" required>
+      </label>
+      <button id="canal-buscar" type="submit" class="botao botao-primario">Buscar canal</button>
+    </form>
+    <p id="canal-msg" class="msg" role="status"></p>
+    <form id="canal-previa" class="previa-canal" autocomplete="off" hidden>
+      <span id="canal-previa-logo"></span>
+      <div class="previa-canal-dados">
+        <strong id="canal-previa-nome"></strong>
+        <label>Tema padrão dos vídeos deste canal (opcional)
+          <input id="canal-tema" type="text" maxlength="60" list="lista-temas" placeholder="Ex.: Política, Economia…">
+        </label>
+        <div class="linha-botoes">
+          <button type="submit" class="botao botao-cta">Aprovar canal</button>
+          <button id="canal-cancelar" type="button" class="botao botao-contorno">Cancelar</button>
+        </div>
+      </div>
+    </form>
+    <div class="coleta-linha">
+      <p id="coleta-info" class="nota" role="status"></p>
+      <button id="coletar" type="button" class="botao botao-contorno">Buscar vídeos novos agora</button>
+    </div>
+    <p id="canais-vazia" class="lista-vazia">Nenhum canal aprovado ainda.</p>
+    <ul id="canais" class="lista"></ul>
+  </section>
+
+  <section id="secao-bloqueio" class="cartao-ed">
+    <p class="chapeu-secao">Filtro</p>
+    <h2>Palavras bloqueadas</h2>
+    <p class="explica">Vídeo com qualquer uma destas palavras no título não aparece na TV (vale para todos os
+      canais; cada canal também pode ter as suas). Uma por linha ou separadas por vírgula. Maiúsculas e acentos
+      não contam, e a palavra vale para o começo de outras: <em>assassin</em> pega <em>assassinato</em> e
+      <em>assassinado</em>.</p>
+    <form id="form-bloqueio" autocomplete="off">
+      <label>Palavras e expressões
+        <textarea id="palavras-bloqueadas" rows="5" spellcheck="false" placeholder="Ex.: assassin&#10;tragédia&#10;acidente grave"></textarea>
+      </label>
+      <button type="submit" class="botao botao-primario">Salvar palavras</button>
+      <p id="bloqueio-msg" class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="secao-temas" class="cartao-ed">
+    <p class="chapeu-secao">Organização</p>
+    <h2>Temas</h2>
+    <p class="explica">Cada tema vira um botão na TV. O vídeo entra no primeiro tema (de cima para baixo) que
+      tiver uma palavra no título; se nenhum tiver, fica no tema padrão do canal.</p>
+    <div class="linha-botoes">
+      <button id="tema-novo" type="button" class="botao botao-primario">Novo tema</button>
+      <button id="temas-sugeridos" type="button" class="botao botao-contorno">Usar temas sugeridos</button>
+    </div>
+    <p id="temas-msg" class="msg" role="status"></p>
+    <p id="temas-vazia" class="lista-vazia">Nenhum tema ainda.</p>
+    <ol id="temas" class="lista lista-temas"></ol>
+  </section>
+
+  <section id="secao-ajustes" class="cartao-ed">
+    <p class="chapeu-secao">Ajustes</p>
+    <h2>Quanto tempo e quão longo</h2>
+    <form id="form-ajustes" class="form-ajustes" autocomplete="off">
+      <label>Dias que um vídeo fica na TV
+        <input id="ajuste-dias" type="number" min="1" max="30" step="1" required>
+      </label>
+      <label>Duração máxima, em minutos (0 = sem limite)
+        <input id="ajuste-duracao" type="number" min="0" max="1440" step="5" required>
+      </label>
+      <button type="submit" class="botao botao-primario">Salvar ajustes</button>
+      <p id="ajustes-msg" class="msg" role="status"></p>
+    </form>
+    <p class="nota">Lives no ar não têm duração e nunca são barradas pela duração. Vídeos avulsos não vencem.</p>
+  </section>
+
+  <section id="secao-avulso" class="cartao-ed">
+    <p class="chapeu-secao">Escolha sua</p>
+    <h2>Vídeo avulso</h2>
+    <p class="explica">Uma entrevista ou um programa específico, de qualquer canal. Fica na TV até você remover.</p>
+    <form id="form-video" class="form-video" autocomplete="off">
+      <label>Link do vídeo no YouTube
+        <input id="video-link" type="text" placeholder="https://www.youtube.com/watch?v=..." required>
+      </label>
+      <div id="previa" class="previa" hidden>
+        <img id="previa-img" alt="">
+        <p id="previa-canal" class="previa-texto"></p>
+      </div>
+      <label>Título que vai aparecer na TV
+        <input id="video-titulo" type="text" maxlength="300" required>
+      </label>
+      <label>Tema (opcional)
+        <input id="video-tema" type="text" maxlength="60" list="lista-temas" placeholder="Ex.: Entrevistas">
+      </label>
+      <button type="submit" class="botao botao-primario">Adicionar à TV</button>
+      <p id="video-msg" class="msg" role="status"></p>
+    </form>
+    <h3 class="subtitulo" id="avulsos-titulo" hidden>Vídeos avulsos (<span id="avulsos-total">0</span>)</h3>
+    <p id="avulsos-msg" class="msg" role="status"></p>
+    <ul id="avulsos" class="lista"></ul>
+  </section>
+
+  <section id="secao-tv" class="cartao-ed">
+    <p class="chapeu-secao">Conferência</p>
+    <h2 id="tv-topo">O que está na TV</h2>
+    <div class="abas" role="tablist">
+      <button id="aba-visiveis" type="button" class="aba" role="tab" aria-selected="true">Na TV (<span id="total-visiveis">0</span>)</button>
+      <button id="aba-escondidos" type="button" class="aba" role="tab" aria-selected="false">Escondidos pelo filtro (<span id="total-escondidos">0</span>)</button>
+    </div>
+    <label class="lista-busca">Procurar
+      <input id="lista-busca" type="search" maxlength="60" autocomplete="off" placeholder="Título, canal ou tema">
+    </label>
+    <p id="lista-contagem" class="nota" role="status"></p>
+    <p id="lista-msg" class="msg" role="status"></p>
+    <p id="lista-vazia" class="lista-vazia"></p>
+    <nav id="paginacao-topo" class="paginacao" aria-label="Páginas da lista (topo)" hidden></nav>
+    <ul id="lista" class="lista"></ul>
+    <nav id="paginacao" class="paginacao paginacao-baixo" aria-label="Páginas da lista" hidden></nav>
+  </section>
+
+  <section id="secao-tvs" class="cartao-ed">
+    <p class="chapeu-secao">Aparelhos</p>
+    <h2>TVs conectadas</h2>
+    <p class="explica">Abra o Video News na TV: ela mostra um código. Digite o código aqui para a TV receber as
+      notícias desta conta. A TV só assiste: não muda nada nas regras.</p>
+    <form id="form-tv" class="form-tv" autocomplete="off">
+      <label>Código que aparece na TV
+        <input id="tv-codigo" type="text" maxlength="9" spellcheck="false" autocapitalize="characters"
+               placeholder="Ex.: K7P-2QX" required>
+      </label>
+      <label>Nome da TV
+        <input id="tv-nome" type="text" maxlength="60" placeholder="Ex.: TV da sala">
+      </label>
+      <button type="submit" class="botao botao-primario">Conectar TV</button>
+    </form>
+    <p id="tv-msg" class="msg" role="status"></p>
+    <p id="tvs-vazia" class="lista-vazia">Nenhuma TV conectada ainda.</p>
+    <ul id="tvs" class="lista"></ul>
+  </section>
+
+  <section id="secao-backup" class="cartao-ed">
+    <p class="chapeu-secao">Segurança</p>
+    <h2>Backup e senha</h2>
+    <p class="explica">As regras ficam guardadas no servidor e chegam a todos os aparelhos desta conta. O backup é
+      uma cópia extra num arquivo; importar um backup substitui as regras de todos.</p>
+    <div class="linha-botoes">
+      <button id="exportar" type="button" class="botao botao-contorno">Exportar backup</button>
+      <label class="botao botao-contorno">Importar backup
+        <input id="importar" type="file" accept=".json,application/json" hidden>
+      </label>
+    </div>
+    <p id="backup-msg" class="msg" role="status"></p>
+    <form id="form-senha" class="form-estreito" autocomplete="on">
+      <label>Senha atual
+        <input id="senha-atual" type="password" autocomplete="current-password" maxlength="200" required>
+      </label>
+      <label>Nova senha
+        <input id="senha-nova" type="password" autocomplete="new-password" minlength="8" maxlength="200" required>
+      </label>
+      <button type="submit" class="botao botao-contorno">Trocar senha</button>
+    </form>
+    <p id="senha-msg" class="msg" role="status"></p>
+  </section>
+
+  <datalist id="lista-temas"></datalist>
+</div>
+
+<script src="js/youtube.js"></script>
+<script src="js/noticias.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/nuvem.js"></script>
+<script src="js/navegacao.js"></script>
+<script src="js/player.js"></script>
+<script src="js/canal.js"></script>
+<script src="js/curadoria.js"></script>
+</body>
+</html>

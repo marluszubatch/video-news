@@ -1,0 +1,11 @@
+# Segredos da máquina local (chave do YouTube, código de convite)
+.dev.vars
+# Banco e estado do simulador local da Cloudflare
+.wrangler/
+node_modules/
+# Pacote e assinaturas geradas pelas ferramentas da Samsung (o certificado fica fora do projeto)
+tv-tizen/*.wgt
+tv-tizen/.buildResult/
+tv-tizen/author-signature.xml
+tv-tizen/signature1.xml
+tv-tizen/.sign/

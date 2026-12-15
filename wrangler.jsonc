@@ -1,0 +1,27 @@
+// Video News na Cloudflare: o Worker (nuvem/worker.js) responde /api/*,
+// serve a pasta app/ como arquivos estáticos e roda a coleta agendada.
+// Ver README, seção "Publicar na Cloudflare".
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "videonews",
+  "main": "nuvem/worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./app",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "videonews",
+      // PREENCHER: o id que aparece depois de "npx wrangler@4 d1 create videonews".
+      // Enquanto estiver assim, só o modo local (npm run local) funciona.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "nuvem/migracoes"
+    }
+  ],
+  // Coleta dos vídeos novos dos canais aprovados, a cada 30 minutos.
+  "triggers": { "crons": ["*/30 * * * *"] },
+  "observability": { "enabled": true }
+}

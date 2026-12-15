@@ -1,0 +1,11 @@
+{
+  "name": "video-news",
+  "private": true,
+  "description": "Notícias do YouTube escolhidas pela família, sem algoritmo, para assistir na TV. O app não tem dependências; o wrangler (ferramenta da Cloudflare) roda via npx, sem node_modules.",
+  "scripts": {
+    "local": "npx wrangler@4 d1 migrations apply videonews --local && npx wrangler@4 dev --test-scheduled --port 8790",
+    "banco": "npx wrangler@4 d1 migrations apply videonews --remote",
+    "publicar": "npx wrangler@4 deploy",
+    "testes": "node --test \"testes/*.test.*\""
+  }
+}
