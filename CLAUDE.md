@@ -26,6 +26,7 @@ Worker da Cloudflare com banco D1. O `wrangler` roda por `npx wrangler@4`.
 | `nuvem/senha.js` | PBKDF2 (100 mil iterações, o máximo do Worker), tokens e código da TV. |
 | `nuvem/migracoes/` | Tabelas do D1. Mudança de banco = arquivo novo, nunca editar um já aplicado. |
 | `wrangler.jsonc` | Configuração da Cloudflare: D1 (`database_id` a preencher) e Cron Trigger de 30 min. |
+| `tv-webos/` | App-casca da TV LG (webOS), a TV de destino. Modelo exato a informar. Endereço a preencher. |
 | `tv-tizen/` | App-casca da TV Samsung (abre o site publicado). Endereço a preencher. |
 | `testes/` | `npm run testes` (`node --test "testes/*.test.*"`). |
 
@@ -121,6 +122,22 @@ poucas consultas (`json_each`). Não troque por um INSERT por vídeo.
   (marca), Merriweather (títulos), Inter (texto). Nada de Google Fonts por
   link: rastreia e falha no app da TV.
 
+## App da TV LG (webOS): a TV de destino
+
+- `tv-webos/` é a mesma ideia da casca Samsung: `appinfo.json` (config do
+  app), `index.html` (confere a internet e faz `location.replace` para o
+  site), `icon.png` 80×80 e `largeIcon.png` 130×130. Passo a passo em
+  `tv-webos/LEIA-ME.md`.
+- `disableBackHistoryAPI: true` no `appinfo.json`: sem ele o Voltar (461)
+  vira `history.back()` e não chega ao site. Na tela inicial, o site chama
+  `PalmSystem.platformBack()` para voltar ao menu da TV.
+- **O modelo exato ainda será informado.** O ano define o Chromium: webOS
+  3.x (2016–2017) tem Chromium 38 e não roda o site (sem `fetch` nem
+  variáveis CSS); webOS 4.x (2018–2019) tem Chromium 53, abaixo do mínimo
+  testado (56). Do webOS 5 (2020) em diante, Chromium 68 ou mais.
+- O modo de desenvolvedor da LG expira e, se não for renovado, a TV remove o
+  app instalado por ele.
+
 ## App da TV Samsung (Tizen)
 
 - `tv-tizen/` é uma casca: `index.html` confere a internet e faz
@@ -138,7 +155,8 @@ poucas consultas (`json_each`). Não troque por um INSERT por vídeo.
 
 ## Pendências
 
-- Marca e modelo da TV ainda não definidos: escolher entre o navegador da
-  TV, a casca Tizen (pronta) ou fazer a casca de webOS/Android TV.
-- Preencher `database_id` no `wrangler.jsonc` e o endereço em `tv-tizen/`
-  depois do primeiro `npm run publicar`.
+- **TV de destino: LG (webOS). Modelo exato a informar**: anotar em
+  `tv-webos/LEIA-ME.md` e, com ele, testar o app na TV real.
+- Preencher `database_id` no `wrangler.jsonc` e o endereço em
+  `tv-webos/index.html` (e em `tv-tizen/`, se usar Samsung) depois do
+  primeiro `npm run publicar`.

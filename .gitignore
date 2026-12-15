@@ -9,3 +9,4 @@ tv-tizen/.buildResult/
 tv-tizen/author-signature.xml
 tv-tizen/signature1.xml
 tv-tizen/.sign/
+tv-webos/*.ipk

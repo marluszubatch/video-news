@@ -114,7 +114,16 @@ liga sozinha depois do primeiro `publicar` (Cron Trigger, no
 
 ## Na TV
 
-**Ainda não sabemos a marca e o modelo da TV.** O caminho depende disso:
+**A TV é uma LG (webOS). O modelo exato ainda será informado**: anote-o
+em `tv-webos/LEIA-ME.md`, porque o ano do modelo define a versão do
+navegador da TV (LGs de 2016–2017 não rodam o site sem adaptação).
+
+- **LG (webOS):** a pasta `tv-webos/` é o app-casca, já preparado
+  (`appinfo.json`, `index.html` e ícones). Troque `SEU-ENDERECO.workers.dev`
+  no `index.html`, empacote com `ares-package` e instale com a TV em modo de
+  desenvolvedor. Passo a passo e cuidados em `tv-webos/LEIA-ME.md`.
+
+Outras opções, se a TV mudar:
 
 - **Qualquer smart TV com navegador:** abra o endereço publicado no
   navegador da TV, anote o código e digite na curadoria. É o jeito mais
@@ -128,9 +137,8 @@ liga sozinha depois do primeiro `publicar` (Cron Trigger, no
   aposentado), com a TV em modo de desenvolvedor e um certificado Samsung
   com o DUID da TV. A instalação é feita uma vez: mudanças no site chegam
   sozinhas ao app.
-- **LG (webOS) ou Android TV / Google TV:** ainda não feito. O caminho é o
-  mesmo da Samsung: um app-casca que abre o site publicado (webOS:
-  `appinfo.json` + `index.html`; Android TV: uma WebView simples).
+- **Android TV / Google TV:** ainda não feito. O caminho é o mesmo: um
+  app-casca (uma WebView simples) que abre o site publicado.
 
 ## Curadoria em detalhe
 

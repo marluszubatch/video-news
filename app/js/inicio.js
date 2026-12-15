@@ -309,6 +309,9 @@
     }
     if (window.tizen && window.tizen.application) {
       window.tizen.application.getCurrentApplication().exit();
+    } else if (window.PalmSystem && window.PalmSystem.platformBack) {
+      /* LG webOS: volta para a tela inicial da TV, como o Voltar de qualquer app. */
+      window.PalmSystem.platformBack();
     }
   });
 
